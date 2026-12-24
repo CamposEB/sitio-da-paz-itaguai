@@ -114,3 +114,23 @@ footer a{color:var(--dourado-claro);font-weight:600}
 .pacote .btn-whats{justify-content:center;text-align:center}
 .pacote-obs{margin-top:22px;font-weight:500}
 @media(max-width:640px){.gallery{grid-template-columns:1fr}.gallery img{height:260px}}
+
+/* Galeria ampliada + lightbox */
+.gallery{grid-template-columns:repeat(3,1fr);gap:16px}
+.gallery figure{cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
+.gallery figure:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,80,45,.16)}
+.gallery img{height:auto;aspect-ratio:4/3}
+.gallery figcaption{padding:11px 15px;font-size:.95rem}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.gallery img{height:auto}.gallery figcaption{padding:8px 10px;font-size:.82rem}}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,20,13,.94);display:flex;align-items:center;justify-content:center;padding:20px}
+.lightbox[hidden]{display:none}
+.lightbox figure{max-width:min(1100px,92vw);text-align:center}
+.lightbox img{max-width:100%;max-height:82vh;margin:0 auto;border-radius:14px;object-fit:contain}
+.lightbox figcaption{color:#f2ecdd;font-weight:600;padding:14px 10px 0}
+.lightbox button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;cursor:pointer;width:52px;height:52px;border-radius:50%;font-size:2rem;line-height:1;display:flex;align-items:center;justify-content:center}
+.lightbox button:hover{background:rgba(255,255,255,.28)}
+.lb-close{top:18px;right:18px}
+.lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+.lb-next{right:14px;top:50%;transform:translateY(-50%)}
+@media(max-width:640px){.lightbox button{width:44px;height:44px}.lb-prev{left:6px}.lb-next{right:6px}}
